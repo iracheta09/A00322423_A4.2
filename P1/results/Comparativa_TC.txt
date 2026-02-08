@@ -1,0 +1,21 @@
+Las diferencias entre los valores del archivo "errata" y los resultados obtenidos
+por el programa se deben a la presencia de datos inválidos en los archivos de
+entrada, particularmente en TC5 y TC7.
+
+El programa fue diseñado para identificar líneas con datos incorrectos y
+continuar el procesamiento únicamente con los valores numéricos válidos, tal como
+lo solicita la actividad.
+
+Esto provoca que el COUNT disminuya y que se presenten ligeras variaciones en la
+media, varianza y desviación estándar respecto al archivo de referencia.
+
+El comportamiento es esperado y cumple con los requisitos del ejercicio, ya que
+se demuestra el manejo adecuado de errores y la continuidad de la ejecución del
+programa.
+
+Para los casos TC1–TC4, las diferencias observadas en la varianza se deben a que
+el archivo de referencia (errata) utiliza la fórmula de varianza muestral (división
+entre N−1), mientras que el programa implementado calcula la varianza poblacional
+(división entre N), tal como se especifica en las aclaraciones de la actividad.
+
+Ambos resultados son matemáticamente correctos y la variación es esperada.

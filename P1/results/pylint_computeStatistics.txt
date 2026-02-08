@@ -1,0 +1,16 @@
+﻿************* Module computeStatistics
+computeStatistics.py:50:0: C0303: Trailing whitespace (trailing-whitespace)
+computeStatistics.py:56:0: C0303: Trailing whitespace (trailing-whitespace)
+computeStatistics.py:64:0: C0303: Trailing whitespace (trailing-whitespace)
+computeStatistics.py:70:0: C0303: Trailing whitespace (trailing-whitespace)
+computeStatistics.py:76:0: C0303: Trailing whitespace (trailing-whitespace)
+computeStatistics.py:1:0: C0103: Module name "computeStatistics" doesn't conform to snake_case naming style (invalid-name)
+computeStatistics.py:82:0: C0116: Missing function or method docstring (missing-function-docstring)
+computeStatistics.py:86:0: C0116: Missing function or method docstring (missing-function-docstring)
+computeStatistics.py:117:0: C0116: Missing function or method docstring (missing-function-docstring)
+computeStatistics.py:133:0: C0116: Missing function or method docstring (missing-function-docstring)
+computeStatistics.py:133:0: R0914: Too many local variables (16/15) (too-many-locals)
+
+------------------------------------------------------------------
+Your code has been rated at 8.96/10 (previous run: 8.96/10, +0.00)
+
