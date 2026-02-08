@@ -1,4 +1,4 @@
-FILE: C:\322423_A4_2\p3\tests\TC2.txt
+FILE: C:\322423_A4_2\P3\tests\TC2.txt
 WORD	COUNT
 advantages	1
 afternoon	1
@@ -146,4 +146,4 @@ win	1
 wood	3
 
 TOTAL_WORDS: 184
-ELAPSED_SECONDS: 0.000219
+ELAPSED_SECONDS: 0.000263

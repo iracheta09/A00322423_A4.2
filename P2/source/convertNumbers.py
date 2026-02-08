@@ -4,7 +4,7 @@ Convierte números decimales a BIN y HEX usando algoritmos básicos.
 - Invocación mínima: python convertNumbers.py TC1
 - Archivo salida: ConvertionResults.txt
 """
-
+# pylint: disable=invalid-name
 from __future__ import annotations
 
 import os
@@ -51,6 +51,7 @@ def resolve_input_path(arg: str) -> str:
 
 
 def parse_int(s: str) -> Optional[int]:
+    """Parse a string to integer, handling empty and invalid inputs."""
     s = s.strip()
     if s == "":
         return None
@@ -100,9 +101,8 @@ def to_binary_negative_10bit(n: int) -> str:
 
 def to_hex_negative_pattern(n: int) -> str:
     """
-    HEX para negativos según resultados esperados:
-    'FFFFFFFF' + byte en 2 hex.
-    Ej: -39 -> 0xD9 -> FFFFFFFFD9
+    Convert negative integer to HEX using 8-bit two's complement with FFFFFFFF prefix.
+    Example: -39 -> 0xD9 -> FFFFFFFFD9
     """
     byte_val = n % 256  # dos complementos 8-bit
     hex2 = to_hex_positive(byte_val).zfill(2)
@@ -110,40 +110,34 @@ def to_hex_negative_pattern(n: int) -> str:
 
 
 def convert_number(n: int) -> Tuple[str, str]:
+    """Convert integer to binary and hexadecimal representation."""
     if n >= 0:
         return to_binary_positive(n), to_hex_positive(n)
     return to_binary_negative_10bit(n), to_hex_negative_pattern(n)
 
 
 def main() -> None:
+    """Main entry point: reads file, converts numbers to binary/hex, outputs results."""
     if len(sys.argv) != 2:
         print("Uso: python convertNumbers.py <archivo|TCx>")
         return
 
-    raw_arg = sys.argv[1]
     start = time.time()
 
     try:
-        input_path = resolve_input_path(raw_arg)
-    except FileNotFoundError as exc:
-        print(str(exc))
+        input_path = resolve_input_path(sys.argv[1])
+    except FileNotFoundError as error:
+        print(str(error))
         return
 
-    # Salida en la carpeta actual (source), como en P1
-    output_filename = "ConvertionResults.txt"
-
-    # Detecta nombre de TC para el header (TC1, TC2, etc.)
-    tc_name = os.path.splitext(os.path.basename(input_path))[0]
+    lines_out = [f"ITEM\t{os.path.splitext(os.path.basename(input_path))[0]}\tBIN\tHEX"]
 
     errors = []
-    lines_out = []
-    lines_out.append(f"ITEM\t{tc_name}\tBIN\tHEX")
-
     item = 0
     with open(input_path, "r", encoding="utf-8") as f:
         for line_no, line in enumerate(f, start=1):
             raw = line.strip()
-            if raw == "":
+            if not raw:
                 continue
 
             item += 1
@@ -151,24 +145,21 @@ def main() -> None:
             if n is None:
                 lines_out.append(f"{item}\t{raw}\t#VALUE!\t#VALUE!")
                 errors.append(f"Línea {line_no}: valor inválido -> '{raw}'")
-                continue
+            else:
+                b, h = convert_number(n)
+                lines_out.append(f"{item}\t{n}\t{b}\t{h}")
 
-            b, h = convert_number(n)
-            lines_out.append(f"{item}\t{n}\t{b}\t{h}")
+    lines_out.extend(["", f"ELAPSED_SECONDS:\t{time.time() - start:.6f}"])
 
-    elapsed = time.time() - start
-    lines_out.append("")
-    lines_out.append(f"ELAPSED_SECONDS:\t{elapsed:.6f}")
-
-    # Imprime y guarda
-    print("\n".join(lines_out))
-    with open(output_filename, "w", encoding="utf-8") as out:
-        out.write("\n".join(lines_out))
+    output = "\n".join(lines_out)
+    print(output)
+    with open("ConvertionResults.txt", "w", encoding="utf-8") as out:
+        out.write(output)
 
     if errors:
         print("\nERRORES (líneas inválidas; se continuó el procesamiento):")
-        for e in errors:
-            print(e)
+        for error in errors:
+            print(error)
 
 
 if __name__ == "__main__":

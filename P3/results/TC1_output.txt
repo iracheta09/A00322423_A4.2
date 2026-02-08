@@ -1,4 +1,4 @@
-FILE: C:\322423_a4_2\p3\tests\TC1.txt
+FILE: C:\322423_A4_2\P3\tests\TC1.txt
 WORD	COUNT
 achievement	1
 adequate	1
@@ -101,4 +101,4 @@ webcast	1
 worse	1
 
 TOTAL_WORDS: 100
-ELAPSED_SECONDS: 0.000670
+ELAPSED_SECONDS: 0.000990

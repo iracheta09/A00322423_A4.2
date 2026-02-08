@@ -1,9 +1,16 @@
+"""
+wordCount.py
+Counts word occurrences in a text file, handling invalid tokens.
+Outputs results to console and to a results file.
+"""
+# pylint: disable=invalid-name
 import sys
 import os
 import time
 
 
 def read_words(file_path):
+    """Read words from file, filtering out non-alphabetic tokens."""
     words = []
     errors = []
 
@@ -21,6 +28,7 @@ def read_words(file_path):
 
 
 def count_words(words):
+    """Count occurrences of each word in the list."""
     counts = {}
 
     for word in words:
@@ -33,6 +41,7 @@ def count_words(words):
 
 
 def main():
+    """Main entry point: reads file, counts words, outputs results."""
     if len(sys.argv) != 2:
         print("Uso: python wordCount.py <archivo>")
         sys.exit(1)

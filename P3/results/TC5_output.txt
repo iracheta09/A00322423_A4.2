@@ -1,4 +1,4 @@
-FILE: C:\322423_A4_2\p3\tests\TC5.txt
+FILE: C:\322423_A4_2\P3\tests\TC5.txt
 WORD	COUNT
 acquired	1
 adjust	1
@@ -3752,4 +3752,4 @@ zealand	1
 zen	1
 
 TOTAL_WORDS: 5000
-ELAPSED_SECONDS: 0.001581
+ELAPSED_SECONDS: 0.002593

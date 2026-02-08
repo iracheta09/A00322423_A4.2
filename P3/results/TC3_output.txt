@@ -1,4 +1,4 @@
-FILE: C:\322423_A4_2\p3\tests\TC3.txt
+FILE: C:\322423_A4_2\P3\tests\TC3.txt
 WORD	COUNT
 acquisition	1
 advances	1
@@ -489,4 +489,4 @@ z	1
 zdnet	1
 
 TOTAL_WORDS: 500
-ELAPSED_SECONDS: 0.000341
+ELAPSED_SECONDS: 0.001133
