@@ -1,1 +1,27 @@
+name: Python lint
 
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+
+    - name: Install pylint
+      run: pip install pylint
+
+    - name: Run pylint P1
+      run: pylint P1/source/computeStatistics.py
+
+    - name: Run pylint P2
+      run: pylint P2/source/convertNumbers.py
+
+    - name: Run pylint P3
+      run: pylint P3/source/wordCount.py
